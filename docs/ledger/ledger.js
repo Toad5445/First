@@ -104,9 +104,19 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const ORD = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth',
   'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth', 'twentieth', 'twenty-first', 'twenty-second', 'twenty-third',
   'twenty-fourth', 'twenty-fifth', 'twenty-sixth', 'twenty-seventh', 'twenty-eighth', 'twenty-ninth', 'thirtieth', 'thirty-first'];
+// Task order. Without a plan: the order they were added. Once the day has a plan (Plan mode), finished tasks
+// come first in the order they were finished, then planned tasks in the planned order, then everything else.
+function orderTasks(list) {
+  const byAt = (a, b) => (a.at || 0) - (b.at || 0);
+  if (!list.some(t => t.ord)) return list.sort(byAt);
+  const done = list.filter(t => t.done).sort((a, b) => (a.dn || a.at || 0) - (b.dn || b.at || 0));
+  const planned = list.filter(t => !t.done && t.ord).sort((a, b) => a.ord - b.ord);
+  const rest = list.filter(t => !t.done && !t.ord).sort(byAt);
+  return [...done, ...planned, ...rest];
+}
 function ctx() {
   const now = new Date(), day = S.days[today()] || { tasks: {} };
-  const list = Object.entries(day.tasks).map(([id, t]) => Object.assign({ id }, t)).sort((a, b) => (a.at || 0) - (b.at || 0));
+  const list = orderTasks(Object.entries(day.tasks).map(([id, t]) => Object.assign({ id }, t)));
   return {
     now, list, done: list.filter(t => t.done).length, total: list.length,
     dow: DAYS[now.getDay()], month: MONTHS[now.getMonth()], date: now.getDate(), year: now.getFullYear(),
@@ -130,7 +140,7 @@ const check = (style = checkStyle()) => CHECKS[style] || CHECKS.circle;
 const X_ICON = '<svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
 
 // ---------- view ----------
-const view = { tab: 'tasks', woDay: null, woEdit: false, editing: null, histMonth: null, histDay: null };
+const view = { plan: null, tab: 'tasks', woDay: null, woEdit: false, editing: null, histMonth: null, histDay: null };
 let artKey = '';
 
 // ---------- video ----------
@@ -457,16 +467,25 @@ function renderPanel(c = ctx()) {
   bindPanel();
 }
 
+const PLAN_ICON = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5h9M8 10h9M8 15h9"/><path class="n" d="M3.2 3.8l1.3-.8v4M2.9 12.2c.2-.8 1.9-1 2 .1.1.8-1.9 1.9-2 2.9h2.1"/></svg>';
 function tasksHTML(c) {
-  const t = T();
-  const rows = c.list.map((x, i) => `<div class="task ${x.done ? 'done' : ''}" data-id="${x.id}">
+  const t = T(), plan = view.plan;
+  const open = c.list.filter(x => !x.done).length;
+  // planning: picks are numbered in the order tapped; finished tasks can't be picked
+  const rows = c.list.map((x, i) => {
+    const pick = plan ? plan.indexOf(x.id) : -1;
+    return `<div class="task ${x.done ? 'done' : ''} ${plan && !x.done ? 'pickable' : ''} ${pick >= 0 ? 'picked' : ''}" data-id="${x.id}">
       <button class="ck" aria-label="${x.done ? 'Mark not done' : 'Mark done'}" aria-pressed="${!!x.done}">${check()}</button>
       ${view.editing === x.id ? `<input class="t-edit" value="${esc(x.t)}" maxlength="120" aria-label="Edit task">` : `<span class="t">${esc(x.t)}</span>`}
-      <span class="meta">${t.num(i + 1, x.done)}</span>
-      <button class="del" aria-label="Remove">${X_ICON}</button></div>`).join('');
-  return `<form class="addrow" id="addform" autocomplete="off">${t.addIcon || ''}<input id="addin" maxlength="120" placeholder="${esc(t.placeholder)}" aria-label="New task" enterkeyhint="done">
-      <button class="addbtn" type="submit">${t.addLabel}</button></form>
-    <div class="list" id="list">${rows || `<div class="empty">${t.empty}</div>`}</div>`;
+      ${plan && !x.done ? `<span class="pnum" data-n="${pick >= 0 ? pick + 1 : ''}" aria-label="${pick >= 0 ? 'Step ' + (pick + 1) : 'Not picked'}">${pick >= 0 ? pick + 1 : ''}</span>` : `<span class="meta">${t.num(i + 1, x.done)}</span>`}
+      <button class="del" aria-label="Remove">${X_ICON}</button></div>`;
+  }).join('');
+  const top = plan
+    ? `<div class="planbar" role="status"><span class="ph-hint">${plan.length ? `${plan.length} of ${open} lined up` : 'Tap tasks in the order you’ll do them'}</span>
+        ${c.list.some(x => x.ord) ? '<button class="pl-clear" type="button">Clear</button>' : ''}<button class="pl-cancel" type="button">Cancel</button><button class="pl-done" type="button">Done</button></div>`
+    : `<form class="addrow" id="addform" autocomplete="off">${t.addIcon || ''}<input id="addin" maxlength="120" placeholder="${esc(t.placeholder)}" aria-label="New task" enterkeyhint="done">
+      ${open >= 2 ? `<button class="planbtn" type="button" title="Plan the order" aria-label="Plan the order">${PLAN_ICON}</button>` : ''}<button class="addbtn" type="submit">${t.addLabel}</button></form>`;
+  return `${top}<div class="list ${plan ? 'planning' : ''}" id="list">${rows || `<div class="empty">${t.empty}</div>`}</div>`;
 }
 
 // ---------- workout (ported from The System) ----------
@@ -703,7 +722,7 @@ function historyHTML() {
   const canNext = new Date(y, m + 1, 1) <= now;
   // the chosen day
   const sel = S.days[view.histDay], st = dayStats(sel), sd = new Date(view.histDay + 'T12:00');
-  const list = Object.entries((sel && sel.tasks) || {}).map(([id, x]) => Object.assign({ id }, x)).sort((a, b) => (a.at || 0) - (b.at || 0));
+  const list = orderTasks(Object.entries((sel && sel.tasks) || {}).map(([id, x]) => Object.assign({ id }, x)));
   const names = woNames();
   const wo = Object.entries((sel && sel.wo) || {}).map(([id, n]) => {
     const x = names[id]; if (!x) return null;
@@ -804,10 +823,18 @@ function bindSettings(p) {
 // ---------- events ----------
 function bindPanel() {
   const p = $('panel');
-  p.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { view.tab = b.dataset.tab; view.woEdit = false; document.body.dataset.tab = view.tab; renderPanel(); });
+  p.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { view.tab = b.dataset.tab; view.woEdit = false; view.plan = null; document.body.dataset.tab = view.tab; renderPanel(); });
   if (view.tab === 'workout') return bindWorkout(p);
   if (view.tab === 'history') return bindHistory(p);
   if (view.tab === 'settings') return bindSettings(p);
+  if (view.plan) return bindPlan(p);
+  const pb = p.querySelector('.planbtn');
+  if (pb) pb.onclick = () => {
+    // start from the current plan, still-open tasks only
+    const day = dayOf(today());
+    view.plan = Object.entries(day.tasks).filter(([, x]) => !x.done && x.ord).sort((a, b) => a[1].ord - b[1].ord).map(([id]) => id);
+    view.editing = null; refresh();
+  };
   const form = $('addform'), inp = $('addin');
   form.onsubmit = e => {
     e.preventDefault();
@@ -839,6 +866,29 @@ function bindPanel() {
     }
   });
 }
+function bindPlan(p) {
+  p.querySelectorAll('.task.pickable').forEach(row => row.onclick = () => {
+    const id = row.dataset.id, i = view.plan.indexOf(id);
+    if (i >= 0) view.plan.splice(i, 1); else view.plan.push(id);
+    renderPanel();
+  });
+  const finish = (save, clear) => {
+    if (save) {
+      const day = dayOf(today());
+      for (const [id, x] of Object.entries(day.tasks)) {
+        if (x.done && !clear) continue;
+        const k = view.plan.indexOf(id), y = Object.assign({}, x);
+        if (k >= 0) y.ord = k + 1; else delete y.ord;
+        if (y.ord !== x.ord) setTask(id, y);
+      }
+    }
+    view.plan = null; refresh();
+  };
+  p.querySelector('.pl-done').onclick = () => finish(true);
+  p.querySelector('.pl-cancel').onclick = () => finish(false);
+  const cl = p.querySelector('.pl-clear'); if (cl) cl.onclick = () => { view.plan = []; finish(true, true); };
+  document.onkeydown = e => { if (e.key === 'Escape' && view.plan) finish(false); };
+}
 // re-render while keeping the add box's text and focus
 function refresh() {
   const inp = $('addin'), had = inp && document.activeElement === inp, val = inp ? inp.value : '';
@@ -847,7 +897,8 @@ function refresh() {
 }
 function toggle(id) {
   const x = dayOf(today()).tasks[id]; if (!x) return;
-  setTask(id, Object.assign({}, x, { done: !x.done }));
+  const y = Object.assign({}, x, { done: !x.done }); if (y.done) y.dn = Date.now(); else delete y.dn;
+  setTask(id, y);
   refresh();
   if (!x.done) pop(document.querySelector(`.task[data-id="${id}"] .ck`));
 }

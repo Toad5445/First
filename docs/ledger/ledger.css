@@ -82,6 +82,26 @@ body[data-layout=center] .stage{grid-template-columns:minmax(0,1fr) var(--pw) mi
 @keyframes ckpop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
+/* Plan: line the day's tasks up in order */
+.planbtn{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:var(--radius-sm,0);color:var(--dim);opacity:.55;transition:opacity .2s,color .2s}
+.planbtn:hover,.planbtn:focus-visible{opacity:1;color:var(--accent)}
+.planbtn svg{width:17px;height:17px}.planbtn path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.planbtn path.n{stroke-width:1.2}
+.planbar{display:flex;align-items:center;gap:6px;animation:rowin .3s ease}
+.planbar .ph-hint{flex:1;min-width:0;color:var(--dim)}
+.planbar button{flex:none;padding:6px 10px;border-radius:var(--radius-sm,0);font-family:var(--f-ui);font-size:12px;letter-spacing:.06em;color:var(--dim);transition:color .2s,background .2s}
+.planbar button:hover{color:var(--ink)}
+.planbar .pl-done{color:var(--on-accent);background:var(--accent)}
+.planbar .pl-done:hover{color:var(--on-accent);filter:brightness(1.08)}
+.list.planning .task:not(.pickable){opacity:.45}
+.list.planning .task .del{display:none}
+.task.pickable{cursor:pointer}
+.task.pickable .t{cursor:pointer}
+.task.pickable .ck{pointer-events:none}
+.pnum{flex:none;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;border:1px dashed var(--line-strong);font:600 12px/1 var(--f-num);color:var(--on-accent);transition:background .2s,border-color .2s,transform .2s}
+.task.picked .pnum{background:var(--accent);border:1px solid var(--accent);animation:ckpop .35s cubic-bezier(.3,1.6,.5,1)}
+.task.pickable:hover .pnum{border-color:var(--accent)}
+
 /* generic checkboxes, coloured by the theme */
 .ck-circle,.ck-square,.ck-star{display:block;width:var(--ck,24px);height:var(--ck,24px)}
 .ck-circle svg,.ck-square svg,.ck-star svg{width:100%;height:100%;overflow:visible}
@@ -931,6 +951,32 @@ body[data-theme=light] .vbig{background:rgba(251,247,238,.9);color:#a9844a;box-s
 body[data-theme=light] .vmenu{background:rgba(251,247,238,.97);color:#3b2f24;border-radius:2px;box-shadow:0 10px 24px rgba(60,40,15,.3)}
 body[data-theme=light] .vmenu button{font:400 15px 'EB Garamond'}
 body[data-theme=light] .vmenu button.on{color:#a9844a}
+
+/* Plan, per theme */
+body[data-theme=aero] .planbar{padding:6px 6px 6px 18px;border-radius:99px;margin-bottom:12px;background:#fff;border:1px solid rgba(40,90,200,.18);box-shadow:inset 0 2px 6px rgba(30,70,170,.12);min-height:52px}
+body[data-theme=aero] .planbar .ph-hint{font-size:14px;font-weight:600}
+body[data-theme=aero] .planbar button{border-radius:99px;font:700 11px 'Unbounded';letter-spacing:.04em;text-transform:uppercase}
+body[data-theme=aero] .planbar .pl-done{padding:11px 18px;color:#fff;text-shadow:0 1px 1px rgba(0,40,120,.4);background:linear-gradient(180deg,#9fd8ff 0%,#3aa2ff 48%,#1478f0 52%,#2c8dff 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),0 4px 12px rgba(30,120,255,.45)}
+body[data-theme=aero] .task.picked .pnum{background:radial-gradient(circle at 50% 120%,#b5fbff 0,#33b8ff 42%,#1666e0 82%);border-color:#1478f0;box-shadow:inset 0 -2px 4px rgba(0,30,110,.35),0 2px 6px rgba(30,120,255,.4);color:#fff;font-family:'Unbounded';font-size:11px}
+body[data-theme=cyber] .planbar{margin:22px 0 6px;padding:12px 0;border-bottom:1px solid var(--ink);font-family:'JetBrains Mono'}
+body[data-theme=cyber] .planbar .ph-hint{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+body[data-theme=cyber] .planbar button{font:400 10px 'JetBrains Mono';letter-spacing:.2em;text-transform:uppercase;border-radius:0}
+body[data-theme=cyber] .planbar .pl-done{background:transparent;color:var(--cold);box-shadow:inset 0 0 0 1px var(--cold)}
+body[data-theme=cyber] .pnum{border-radius:0;font:600 11px 'JetBrains Mono'}
+body[data-theme=cyber] .task.picked .pnum{background:transparent;color:var(--cold);border-color:var(--cold);box-shadow:0 0 10px rgba(138,149,255,.45)}
+body[data-theme=cyber] .task.pickable{grid-template-columns:26px 1fr auto!important}
+body[data-theme=dark] .planbar{padding:16px 0 12px;border-bottom:1px dashed rgba(184,149,90,.28)}
+body[data-theme=dark] .planbar .ph-hint{font:italic 400 20px 'Cormorant Garamond'}
+body[data-theme=dark] .planbar button{font:500 11px 'Cinzel';letter-spacing:.24em}
+body[data-theme=dark] .planbar .pl-done{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 1px rgba(184,149,90,.5)}
+body[data-theme=dark] .pnum{order:-1;width:26px;height:26px;border-radius:0;border-color:rgba(184,149,90,.45);font:600 13px/1 'Cinzel';color:#120e0a}
+body[data-theme=dark] .task.picked .pnum{background:linear-gradient(135deg,#ecd08e,#a07a3e);border-color:#c9a35f;box-shadow:0 0 10px rgba(220,170,90,.3)}
+body[data-theme=light] .planbar{padding:14px 0 10px;border-bottom:1px solid rgba(169,132,74,.45)}
+body[data-theme=light] .planbar .ph-hint{font:italic 400 19px 'EB Garamond'}
+body[data-theme=light] .planbar button{font:500 10px 'Cinzel';letter-spacing:.28em}
+body[data-theme=light] .planbar .pl-done{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 1px rgba(169,132,74,.6)}
+body[data-theme=light] .pnum{font:italic 400 15px 'Bodoni Moda';color:var(--gold);border-style:solid;border-color:rgba(169,132,74,.4)}
+body[data-theme=light] .task.picked .pnum{background:transparent;color:var(--gold);border-color:var(--gold)}
 
 /* =================================================================== PHONES */
 @media (max-width:860px){
