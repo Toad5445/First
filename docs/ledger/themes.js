@@ -84,7 +84,7 @@ const aero = {
   brand: c => `<div class="ae-brand">
       <svg class="spark s1" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/></svg>
       <svg class="spark s2" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/></svg>
-      <div class="word">Agenda<sup>™</sup></div>
+      <div class="word">Agenda</div>
       <div class="under"><span class="chip">${DOW3(c.dow).toUpperCase()} ${mmdd(c)}</span><p>Write it down in the morning. Tick it off as the day goes. That’s the whole thing.</p></div></div>`,
   side: c => `<div class="ae-side">
       <div class="micro">Agenda® daily report<br>No. ${c.doy} — ${MON3(c.month)} ${c.year}</div>
