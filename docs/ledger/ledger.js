@@ -130,7 +130,7 @@ function ctx() {
 const CHECKS = {
   gel: '<span class="ck-gel"><i></i></span>',
   xbox: '<span class="ck-x"></span>',
-  seal: '<span class="ck-seal"><svg viewBox="0 0 40 40"><path class="wax" d="M20 2.6c2.2 0 3 1.6 4.9 1.9 2 .3 3.6-.8 5.3.3 1.6 1.1 1.4 3 2.6 4.6 1.2 1.6 3 2 3.6 3.9.6 1.9-.6 3.3-.5 5.3.1 2 1.5 3.3 1.1 5.2-.4 1.9-2.3 2.5-3.2 4.2-.9 1.8-.5 3.7-2 5-1.5 1.4-3.3.8-5.2 1.5-1.9.7-2.8 2.4-4.7 2.5-2 .1-3-1.6-4.9-2.1-1.9-.5-3.7.4-5.3-.7-1.7-1.1-1.5-3.1-2.6-4.7-1.2-1.6-3.1-2.1-3.6-4-.6-1.9.7-3.4.6-5.3 0-2-1.4-3.3-1-5.2.5-1.9 2.4-2.4 3.4-4.1.9-1.7.6-3.6 2.1-4.9 1.5-1.3 3.4-.6 5.2-1.2C17 4.2 17.9 2.6 20 2.6Z"/><circle class="ring" cx="20" cy="20" r="11.5"/><text x="20" y="25.2">L</text></svg></span>',
+  seal: '<span class="ck-seal"><svg viewBox="0 0 40 40"><path class="wax" d="M20 2.6c2.2 0 3 1.6 4.9 1.9 2 .3 3.6-.8 5.3.3 1.6 1.1 1.4 3 2.6 4.6 1.2 1.6 3 2 3.6 3.9.6 1.9-.6 3.3-.5 5.3.1 2 1.5 3.3 1.1 5.2-.4 1.9-2.3 2.5-3.2 4.2-.9 1.8-.5 3.7-2 5-1.5 1.4-3.3.8-5.2 1.5-1.9.7-2.8 2.4-4.7 2.5-2 .1-3-1.6-4.9-2.1-1.9-.5-3.7.4-5.3-.7-1.7-1.1-1.5-3.1-2.6-4.7-1.2-1.6-3.1-2.1-3.6-4-.6-1.9.7-3.4.6-5.3 0-2-1.4-3.3-1-5.2.5-1.9 2.4-2.4 3.4-4.1.9-1.7.6-3.6 2.1-4.9 1.5-1.3 3.4-.6 5.2-1.2C17 4.2 17.9 2.6 20 2.6Z"/><circle class="ring" cx="20" cy="20" r="11.5"/><text x="20" y="25.2">A</text></svg></span>',
   tick: '<span class="ck-tick"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12.5"/><path d="M8.5 15.5c2.2 1.6 3.8 3.6 5 6 2.6-6.4 6.2-11 10-14"/></svg></span>',
   circle: '<span class="ck-circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.25"/><path d="M7.2 12.4l3.2 3.1 6.4-7"/></svg></span>',
   square: '<span class="ck-square"><svg viewBox="0 0 24 24"><rect x="1.75" y="1.75" width="20.5" height="20.5" rx="4.5"/><path d="M7.2 12.4l3.2 3.1 6.4-7"/></svg></span>',
@@ -780,7 +780,7 @@ function settingsHTML(c) {
       <p class="note err" id="verr" role="alert"></p>
       <p class="note">Plays beside your list, on this device only. A few videos can’t be played outside YouTube.</p></section>
     <section><h3>Workout</h3><div class="frow"><button class="btn" id="import">Copy routine from The System</button></div>
-      <p class="note">Replaces Ledger’s Monday, Wednesday and Friday routines with the ones saved in The System.</p></section>
+      <p class="note">Replaces Agenda’s Monday, Wednesday and Friday routines with the ones saved in The System.</p></section>
     <p class="note fine"><a href="../">Open The System</a></p></div>`;
 }
 function bindSettings(p) {
@@ -815,7 +815,7 @@ function bindSettings(p) {
     try { const old = JSON.parse(localStorage.getItem(OLD_KEY)); w = old && old.workouts; } catch (e) { /* none */ }
     if (!w) w = await Sync.oldWorkouts();
     if (!w) return toast('No routine found in The System on this device or account.');
-    if (!confirm('Replace Ledger’s routines with the ones from The System?')) return;
+    if (!confirm('Replace Agenda’s routines with the ones from The System?')) return;
     S.workouts = withIds(w); setMain('workouts'); toast('Routine copied.'); renderPanel();
   };
 }
@@ -980,7 +980,7 @@ if (matchMedia('(min-width: 861px)').matches && view.tab === 'tasks') { const a 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   const had = !!navigator.serviceWorker.controller; let reloaded = false;
   navigator.serviceWorker.register('sw.js').then(reg => {
-    const offer = w => toast('A new version of Ledger is ready.', () => w.postMessage('skip'), 'Reload');
+    const offer = w => toast('A new version of Agenda is ready.', () => w.postMessage('skip'), 'Reload');
     if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
     reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) offer(w); }); });
   }).catch(() => {});

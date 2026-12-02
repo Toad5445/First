@@ -1,6 +1,6 @@
 {
-  "name": "Ledger",
-  "short_name": "Ledger",
+  "name": "Agenda",
+  "short_name": "Agenda",
   "description": "A plain daily to-do list. A clean page every morning.",
   "id": "./",
   "start_url": "./",

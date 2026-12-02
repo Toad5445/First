@@ -64,7 +64,7 @@ const aeroClock = () => `<svg viewBox="0 0 100 100" class="ae-clock" aria-hidden
     <linearGradient id="aegls" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
   <circle cx="50" cy="50" r="48" fill="url(#aerim)"/><circle cx="50" cy="50" r="43" fill="url(#aecf)"/>
   ${Array.from({ length: 12 }, (_, i) => `<rect x="49.2" y="${i % 3 ? 10 : 9}" width="${i % 3 ? 1.6 : 2.4}" height="${i % 3 ? 4 : 7}" rx=".8" fill="${i % 3 ? '#8aa3cc' : '#2f54ff'}" transform="rotate(${i * 30} 50 50)"/>`).join('')}
-  <text x="50" y="36" text-anchor="middle" class="ae-clock-brand">LEDGER</text>
+  <text x="50" y="36" text-anchor="middle" class="ae-clock-brand">AGENDA</text>
   <rect class="hand-h" x="48.2" y="26" width="3.6" height="26" rx="1.8" fill="#16183a"/>
   <rect class="hand-m" x="49" y="15" width="2" height="37" rx="1" fill="#16183a"/>
   <g class="hand-s"><rect x="49.5" y="12" width="1" height="46" fill="#ff3e7d"/></g>
@@ -78,21 +78,21 @@ const aero = {
   num: i => String(i).padStart(2, '0'),
   count: c => c.total ? `<b>${c.done}</b> / ${c.total} done` : '0 done',
   head: c => `<header class="ph">
-      <div class="titlebar"><span class="orbs" aria-hidden="true"><i></i><i></i><i></i></span><span class="tb-title">Ledger</span><span class="tb-path">${tabTitle(c, 'today', 'workout', 'settings', 'history')}</span></div>
+      <div class="titlebar"><span class="orbs" aria-hidden="true"><i></i><i></i><i></i></span><span class="tb-title">Agenda</span><span class="tb-path">${tabTitle(c, 'today', 'workout', 'settings', 'history')}</span></div>
       <div class="ph-row"><h2>${tabTitle(c, 'Today', 'Workout', 'Settings', 'History')}</h2><div class="d">${c.dow.toLowerCase()}<br>${c.date} ${MON3(c.month).toLowerCase()} ${c.year}</div></div>
     </header>`,
   brand: c => `<div class="ae-brand">
       <svg class="spark s1" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/></svg>
       <svg class="spark s2" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/></svg>
-      <div class="word">Ledger<sup>™</sup></div>
+      <div class="word">Agenda<sup>™</sup></div>
       <div class="under"><span class="chip">${DOW3(c.dow).toUpperCase()} ${mmdd(c)}</span><p>Write it down in the morning. Tick it off as the day goes. That’s the whole thing.</p></div></div>`,
   side: c => `<div class="ae-side">
-      <div class="micro">Ledger® daily report<br>No. ${c.doy} — ${MON3(c.month)} ${c.year}</div>
+      <div class="micro">Agenda® daily report<br>No. ${c.doy} — ${MON3(c.month)} ${c.year}</div>
       ${barcode(3)}<div class="gadgets">
         <div class="gadget g-clock">${aeroClock()}<span class="g-cap" data-clock="hm"></span></div>
         <div class="gadget g-orb"><div class="orb"><b>${c.done}</b><span>of ${c.total}</span></div><span class="g-cap">${c.total && c.done === c.total ? 'all done' : 'done today'}</span></div>
       </div></div>`,
-  swatch: '<span class="sw sw-aero"><i></i><i></i><b>Ledger</b></span>'
+  swatch: '<span class="sw sw-aero"><i></i><i></i><b>Agenda</b></span>'
 };
 
 // ==================================================================== CYBER
@@ -107,15 +107,15 @@ const cyber = {
   count: c => `${c.done}<small>/${c.total}</small>`,
   head: c => `<header class="ph"><span class="reg" aria-hidden="true"></span>
       <div class="ph-row"><h2>${tabTitle(c, `${DOW3(c.dow).toUpperCase()} ${mmdd(c)}`, 'WORKOUT', 'SETTINGS', 'ARCHIVE')}</h2><span class="stamp">${c.year} · <span data-clock="hms"></span></span></div></header>`,
-  brand: c => `<div class="cy-brand"><div class="word" aria-label="Ledger">LEDGER</div>
+  brand: c => `<div class="cy-brand"><div class="word" aria-label="Agenda">AGENDA</div>
       <div class="tag"><span class="pill">TODAY ONLY</span><p>A record of what must be done before the day closes. Write it down. Cross it out. Begin again tomorrow.</p></div></div>`,
   side: c => `<div class="cy-side">
-      <div class="micro">Ledger / Daily obligations<br>Unit ${String(c.doy).padStart(4, '0')} — <b>${c.total && c.done === c.total ? 'cleared' : 'active'}</b></div>
+      <div class="micro">Agenda / Daily obligations<br>Unit ${String(c.doy).padStart(4, '0')} — <b>${c.total && c.done === c.total ? 'cleared' : 'active'}</b></div>
       <div class="micro r">Every task is recorded.<br>Nothing is forgotten.</div>
       <dl class="readout"><div><dt>Logged</dt><dd>${String(c.total).padStart(2, '0')}</dd></div><div><dt>Closed</dt><dd>${String(c.done).padStart(2, '0')}</dd></div><div><dt>Open</dt><dd>${String(c.total - c.done).padStart(2, '0')}</dd></div></dl>
       <div class="meter" aria-hidden="true"><i style="width:${c.total ? (c.done / c.total * 100).toFixed(0) : 0}%"></i></div>
       ${barcode(c.doy)}<div class="micro sm">${c.year}-${mmdd(c).replace('.', '-')} / <span data-clock="hms"></span></div></div>`,
-  swatch: '<span class="sw sw-cyber"><i></i><b>LEDGER</b></span>'
+  swatch: '<span class="sw sw-cyber"><i></i><b>AGENDA</b></span>'
 };
 function cyberArt() {
   return `<div class="cy-light"></div><div class="cy-smear"></div>${chain()}<div class="cy-cols" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="cy-noise"></div><div class="cy-vig"></div>`;
@@ -173,16 +173,16 @@ const dark = {
   num: i => roman(i),
   count: c => `<span class="tw">${c.total ? `${word(c.done)[0].toUpperCase() + word(c.done).slice(1)} of ${word(c.total)} ${c.done === 1 ? 'is' : 'are'} done.` : 'Nothing yet set down.'}</span><b>${roman(c.done)} · ${roman(c.total)}</b>`,
   head: c => `<header class="ph"><span class="corner tl">${CORNER}</span><span class="corner tr">${CORNER}</span><span class="corner bl">${CORNER}</span><span class="corner br">${CORNER}</span>
-      <div class="over">${tabTitle(c, 'THE LEDGER OF', 'THE EXERCISES OF', 'THE ORDERING OF', 'THE RECORDS OF')}</div>
-      <h2>${tabTitle(c, c.dow, c.dow, 'the Ledger', 'Days Past')}</h2>
+      <div class="over">${tabTitle(c, 'THE AGENDA OF', 'THE EXERCISES OF', 'THE ORDERING OF', 'THE RECORDS OF')}</div>
+      <h2>${tabTitle(c, c.dow, c.dow, 'the Agenda', 'Days Past')}</h2>
       <div class="date">the <em>${c.ord}</em> of ${c.month}, ${roman(c.year)}</div>
       <div class="fleuron" aria-hidden="true"><i></i>${STAR}<i></i></div></header>`,
-  brand: c => `<div class="dk-brand">${sigil()}<div class="dk-title"><div class="over">LIBER · DIERUM</div><div class="word">Ledger</div><div class="sub">${roman(c.year)}</div></div></div>`,
+  brand: c => `<div class="dk-brand">${sigil()}<div class="dk-title"><div class="over">LIBER · DIERUM</div><div class="word">Agenda</div><div class="sub">${roman(c.year)}</div></div></div>`,
   side: c => { const m = moon(c.now); return `<div class="dk-side">${m.svg}<div class="mname">${m.name}</div>
       <div class="dk-rule" aria-hidden="true"><i></i>${STAR}<i></i></div>
       <blockquote>“Festina lente.”<b>MAKE HASTE SLOWLY</b></blockquote>
       <div class="folio">FOLIO ${roman(c.doy)}</div></div>`; },
-  swatch: '<span class="sw sw-dark"><svg viewBox="-50 -50 100 100"><circle r="44"/><circle r="38"/><polygon points="0.0,-32.0 13.9,28.8 -25.0,-20.0 31.2,7.1 -31.2,7.1 25.0,-20.0 -13.9,28.8"/><circle r="9"/></svg><b>Ledger</b></span>'
+  swatch: '<span class="sw sw-dark"><svg viewBox="-50 -50 100 100"><circle r="44"/><circle r="38"/><polygon points="0.0,-32.0 13.9,28.8 -25.0,-20.0 31.2,7.1 -31.2,7.1 25.0,-20.0 -13.9,28.8"/><circle r="9"/></svg><b>Agenda</b></span>'
 };
 
 // ==================================================================== LIGHT ACADEMIA
@@ -252,10 +252,10 @@ const light = {
   head: c => `<header class="ph"><div class="top"><span>FOLIO ${roman(c.now.getMonth() + 1)} · ${roman(c.year)}</span><span>${c.month.toUpperCase()}</span></div>
       <div class="headrow">${STAR}<h2>${tabTitle(c, `${c.dow}<i>the ${c.ord}</i>`, `${c.dow}<i>exercises</i>`, 'Settings<i>& preferences</i>', 'Records<i>of days past</i>')}</h2></div>
       ${c.tab === 'tasks' ? LEDE : ''}<div class="rule" aria-hidden="true">${STAR}</div></header>`,
-  brand: c => `<figure class="fresco">${fresco('lf', 5, false)}<div class="ftitle"><div class="sc">the</div><div class="word">LEDGER</div></div>
+  brand: c => `<figure class="fresco">${fresco('lf', 5, false)}<div class="ftitle"><div class="sc">the</div><div class="word">AGENDA</div></div>
       <span class="flank" aria-hidden="true">${STAR}</span><figcaption>Pl. ${roman(c.now.getMonth() + 1)} — <i>Morning, from the eastern window</i></figcaption></figure>`,
   side: c => `<figure class="fresco small">${fresco('lg', 9, true)}<div class="ftitle"><div class="sc">festina lente</div></div><figcaption><i>make haste slowly</i></figcaption></figure>`,
-  swatch: '<span class="sw sw-light"><i></i><b>LEDGER</b></span>'
+  swatch: '<span class="sw sw-light"><i></i><b>AGENDA</b></span>'
 };
 
 export const THEMES = { aero, cyber, dark, light };

@@ -313,7 +313,7 @@ body[data-theme=aero]{--ink:#14183d;--dim:#6670a0;--accent:#1f7bff;--on-accent:#
 @keyframes aebob{to{transform:translate3d(6px,var(--dy),0)}}
 body[data-theme=aero]:not([data-layout=center]) .stage{grid-template-rows:auto minmax(0,1fr)}
 .ae-brand{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end}
-.ae-brand .word{position:relative;font:900 min(168px,23cqi)/.82 'Unbounded',sans-serif;letter-spacing:-.06em;padding:.06em .04em .3em;margin:0 -.04em -.24em;
+.ae-brand .word{position:relative;font:900 min(150px,19cqi)/.82 'Unbounded',sans-serif;letter-spacing:-.06em;padding:.06em .04em .3em;margin:0 -.04em -.24em;
   /* Frutiger Aero gel lettering: a glossy white cap that stops in a crisp line across the middle,
      a saturated aqua-to-cobalt body, and light glowing back up from the bottom edge */
   background:
@@ -617,7 +617,7 @@ body[data-theme=light][data-layout=center] .side{padding:36px 44px 36px 10px;dis
 .fresco-svg{flex:1;width:100%;min-height:0}
 .ftitle{position:absolute;left:0;right:0;top:46%;transform:translateY(-50%);text-align:center;pointer-events:none}
 .ftitle .sc{font:400 min(46px,8.5cqi) 'Pinyon Script',cursive;color:#fff6e6;text-shadow:0 2px 14px rgba(80,50,20,.45);margin-bottom:-.55em;position:relative}
-.ftitle .word{font:400 min(118px,21cqi)/1 'Bodoni Moda',serif;letter-spacing:.06em;margin-right:-.06em;color:#fffaf0;text-shadow:0 2px 0 rgba(120,80,30,.25),0 10px 40px rgba(80,50,20,.45)}
+.ftitle .word{font:400 min(100px,16.5cqi)/1 'Bodoni Moda',serif;letter-spacing:.06em;margin-right:-.06em;color:#fffaf0;text-shadow:0 2px 0 rgba(120,80,30,.25),0 10px 40px rgba(80,50,20,.45)}
 .flank{position:absolute;right:-13px;top:18%;width:26px;height:26px}
 .flank svg{width:100%;height:100%;fill:var(--gold)}
 body[data-layout=left] .flank{right:auto;left:-13px}
@@ -978,6 +978,7 @@ body[data-theme=light] .planbar .pl-done{background:transparent;color:var(--gold
 body[data-theme=light] .pnum{font:italic 400 15px 'Bodoni Moda';color:var(--gold);border-style:solid;border-color:rgba(169,132,74,.4)}
 body[data-theme=light] .task.picked .pnum{background:transparent;color:var(--gold);border-color:var(--gold)}
 
+body[data-theme=light][data-layout=center] .ftitle .word{font-size:min(100px,14cqi)}
 /* =================================================================== PHONES */
 @media (max-width:860px){
   /* Safari counts a glow's spill past the screen edge as scrollable width (the Cybercore and Dark Academia
@@ -1001,7 +1002,7 @@ body[data-theme=light] .task.picked .pnum{background:transparent;color:var(--gol
   /* aero */
   body[data-theme=aero] .brand{height:auto;padding:4px 4px 18px}
   body[data-theme=aero] .ae-brand{position:relative;inset:auto}
-  body[data-theme=aero] .ae-brand .word{font-size:min(84px,20vw)}
+  body[data-theme=aero] .ae-brand .word{font-size:min(76px,17.5vw)}
   body[data-theme=aero] .ae-brand .under{margin-top:10px}
   body[data-theme=aero] .ae-brand .under p{display:none}
   body[data-theme=aero] .spark.s1{left:auto;right:8%;top:6%}
@@ -1053,7 +1054,7 @@ body[data-theme=light] .task.picked .pnum{background:transparent;color:var(--gol
   body[data-theme=light] .brand,body[data-theme=light][data-layout] .brand{padding:0;height:210px;margin:-4px 0 0}
   body[data-theme=light] .fresco{height:100%}
   body[data-theme=light] .fresco figcaption,body[data-theme=light] .flank{display:none}
-  body[data-theme=light] .ftitle .word{font-size:min(84px,19vw)}
+  body[data-theme=light] .ftitle .word{font-size:min(72px,15.5vw)}
   body[data-theme=light] .ftitle .sc{font-size:34px}
   body[data-theme=light] .panel,body[data-theme=light][data-layout] .panel{padding:26px 6px 0}
   .headrow{margin-top:24px;gap:12px}
